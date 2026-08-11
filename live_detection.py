@@ -12,7 +12,7 @@ with open("labels/coco.names", "r") as f:
     classes = f.read().strip().split("\n")
 
 # Open webcam (0 = default camera)
-cap = cv2.VideoCapture("http://172.25.174.234:8080//video", cv2.CAP_FFMPEG)
+cap = cv2.VideoCapture("http://10.150.122.239:8080/video", cv2.CAP_FFMPEG)
 
 if not cap.isOpened():
     print("ERROR: Cannot access webcam")
@@ -23,12 +23,12 @@ while True:
     if not ret:
         print("Reconnecting to phone camera...")
         cap.release()
-        cap = cv2.VideoCapture("http://172.25.170.88:8080/video", cv2.CAP_FFMPEG)
+        cap = cv2.VideoCapture("http://10.150.122.239:8080/video", cv2.CAP_FFMPEG)
         continue
     frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
     height, width = frame.shape[:2]
 
-    # Create blob
+    # Create blob (4-dimensional array conversion of the frame data)
     blob = cv2.dnn.blobFromImage(
         frame, 1/255.0, (320, 320), swapRB=True, crop=False
     )
